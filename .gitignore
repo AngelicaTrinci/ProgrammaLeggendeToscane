@@ -361,3 +361,29 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET
+bin/
+obj/
+
+# Vue e Node.js
+node_modules/
+dist/
+.vite/
+
+# Variabili di ambiente
+.env
+.env.*
+!.env.example
+
+# Configurazioni locali
+appsettings.Development.json
+appsettings.Local.json
+
+# Log
+*.log
