@@ -1,0 +1,18 @@
+﻿@page
+@model IndexModel
+@using System.Security.Claims;
+@{
+    ViewData["Title"] = "Home page";
+    string nome = User.FindFirst(ClaimTypes.Name)?.Value ?? "";
+    string cognome = User.FindFirst(ClaimTypes.Surname)?.Value ?? "";
+}
+
+<div class="text-center">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <h1 class="display-4">Benvenuto @nome @cognome</h1>
+    } else
+    {
+        <h1 class="display-4">Benvenuto Utente</h1>
+    }
+</div>

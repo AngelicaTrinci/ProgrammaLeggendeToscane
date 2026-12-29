@@ -1,0 +1,26 @@
+﻿@page
+@model ProgrammaLeggendeToscane.Pages.RicercaModel
+<h1>Risultati della ricerca</h1>
+@if(Model.Risultati.Count > 0)
+{
+    @foreach(var leggenda in Model.Risultati)
+    {
+        <div class="d-flex align-items-start mb-4 p-3 border rounded">
+            <!-- Immagine a sinistra -->
+            <img src="@($"{leggenda.DirectoryPath}/{leggenda.NomePath}")"
+                alt="@leggenda.Titolo"
+                class="img-fluid rounded me-3"
+                style="width: 200px; height: 150px; object-fit: cover;" />
+            <!-- Contenuto a destra -->
+            <div class="flex-grow-1">
+                <h3>@leggenda.Titolo</h3>
+                <p>@(leggenda.Descrizione.Length > 200 ? leggenda.Descrizione.Substring(0, 200) +
+                     "..." : leggenda.Descrizione)
+                </p>
+            </div>
+        </div>
+    }
+} else
+{
+    <p>Nessuna leggenda trovata.</p>
+}

@@ -1,0 +1,129 @@
+﻿@page
+@model ProgrammaLeggendeToscane.Pages.Account.RegisterModel
+@{
+    Layout = "_LayoutAccount";
+}
+        <h2 class="text-container mb-4">Registrazione</h2>
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-4">
+                <label class="form-label">Inserisci Nome</label>
+                <input type="text" id="Nome" asp-for="Nome" class="form-control" placeholder="Angelica" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Inserisci Cognome</label>
+                <input type="text" id="Cognome" asp-for="Cognome" class="form-control" placeholder="Trinci" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Inserisci Email</label>
+                <input type="email" id="Email" asp-for="Email" class="form-control" placeholder="Nome@Esempio.com" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Inserisci Password</label>
+                <input type="password" id="Password" asp-for="Password" class="form-control" placeholder="****" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Conferma Password</label>
+                <input type="password" id="Conferma_Password" asp-for="Conferma_Password" class="form-control" placeholder="****" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Immagine del profilo</label>
+                <div id="dropZone" class="drop-zone">
+                    <div id="uploadContent">
+                        <i class="bi bi-cloud-arrow-up fs-1"></i>
+                        <p class="mb-2">Trascina qui la tua immagine</p>
+                        <p class="text-muted mb-2">oppure</p>
+                        <button type="button" class="btn btn-outline-success" id="selezionaImmagine">Seleziona immagine</button>
+                    </div>
+                    <input type="file" asp-for="Immagine" id="inputImmagine" accept="image/png,image/jpeg,image/webp" hidden />
+                    <div id="anteprima" class="d-none">
+                        <img id="previewImmagine" alt="Anteprima immagine" />
+                        <div class="mt-3">
+                            <button type="button" class="btn btn-outline-danger btn-sm" id="rimuoviImmagine">
+                                <i class="bi bi-trash"></i>
+                                Rimuovi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-4">
+                <button type="submit" class="btn btn-outline-success">Registrati</button>
+            </div>
+            <div asp-validation-summary="All" class="text-danger mb-3" id="Errore"></div>
+        </form>
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            //Apertura della finestra di selezione file
+            $("#selezionaImmagine").on("click", function () {
+                $("#inputImmagine").trigger("click");
+            });
+
+            // Selezione tramite bottone
+            $("#inputImmagine").on("change", function() {
+                mostraAnteprima(this.files[0]);
+            });
+
+            // Trascinamento sopra il riquadro
+            $("#dropZone").on("dragover", function(e) {
+                e.preventDefault();
+                $(this).addClass("dragover");
+            });
+
+            // Uscita dal riquadro
+            $("#dropZone").on("dragleave", function(e) {
+                if (this.contains(e.relatedTarget)) return;
+                $(this).removeClass("dragover");
+            });
+
+            // Rilascio del file
+            $("#dropZone").on("drop", function(e) {
+                e.preventDefault();
+                $(this).removeClass("dragover");
+                const files = e.originalEvent.dataTransfer.files;
+                if(files.length === 1) {
+                    $("#inputImmagine")[0].files = files;
+                    mostraAnteprima(files[0]);
+                }
+            });
+
+            // Visualizzazione anteprima
+            function mostraAnteprima(file) {
+                if(!file) return;
+                const formati = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+                if(!formati.includes(file.type)) {
+                    rimuoviImmagine();
+                    alert("Seleziona una immagine JPG, PNG o WEBP");
+                    return;
+                }
+                if(file.size > 5 * 1024 * 1024) {
+                    rimuoviImmagine();
+                    alert("La immagine non può superare i 5 MB.");
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $("#previewImmagine").attr("src", e.target.result);
+                    $("#uploadContent").addClass("d-none");
+                    $("#anteprima").removeClass("d-none");
+                }
+                reader.readAsDataURL(file);
+            }
+            
+            // Rimozione immagine
+            function rimuoviImmagine() {
+                $("#inputImmagine").val("");
+                $("#previewImmagine").removeAttr("src");
+                $("#anteprima").addClass("d-none");
+                $("#uploadContent").removeClass("d-none");
+            }
+            $("#rimuoviImmagine").on("click", rimuoviImmagine);
+        });
+    </script>
+}

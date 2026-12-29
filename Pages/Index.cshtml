@@ -1,0 +1,17 @@
+﻿@page
+@model IndexModel
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Leggende toscane";
+    var nome = User.FindFirst(ClaimTypes.Name)?.Value;
+    var cognome = User.FindFirst(ClaimTypes.Surname)?.Value;
+    var saluto = User.Identity?.IsAuthenticated == true
+        ? $"Ciao, {nome} {cognome}!"
+        : "Ciao Utente!";
+}
+
+<div id="app" data-saluto="@saluto"></div>
+
+@section Scripts {
+    <script type="module" src="~/js/leggende.js" asp-append-version="true"></script>
+}

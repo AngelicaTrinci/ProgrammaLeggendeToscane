@@ -1,0 +1,28 @@
+﻿@page
+@model ProgrammaLeggendeToscane.Pages.Account.LoginModel
+@{
+    Layout = "_LayoutAccount";
+}
+        <h2 class="text-container mb-4">Accedi</h2>
+        @if (TempData["Successo"] is string messaggio)
+        {
+            <div class="alert alert-success" role="status">@messaggio</div>
+        }
+        <form method="post">
+            <div class="mb-4">
+                <label class="form-label">Email</label>
+                <input type="email" asp-for="Email" class="form-control" placeholder="nome@test.com" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input type="password" asp-for="Password" class="form-control" placeholder="****" />
+            </div>
+            <div class="mb-4 d-flex align-items-center">
+                <button type="submit" class="btn btn-outline-success">Accedi</button>
+                <div class="ms-auto d-flex flex-column align-items-end gap-2">
+                    <a asp-page="/Account/Register" class="ms-auto">Registrati</a>
+                    <a asp-page="/Account/Recupera_password" class="ms-auto">Recupera password</a>
+                </div>
+            </div>
+            <div asp-validation-summary="All" class="text-danger mb-3" id="Errore"></div>
+        </form>

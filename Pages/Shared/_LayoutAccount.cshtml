@@ -1,0 +1,11 @@
+﻿@{
+    Layout = "_Layout";
+}
+<div class="login-container">
+    <div class="login-box">
+        @RenderBody()
+    </div>
+</div>
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}
